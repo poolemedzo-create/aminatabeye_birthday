@@ -133,3 +133,102 @@
     }
 
 });
+
+// ===== VISIONNEUSE DES PHOTOS =====
+(() => {
+    const lightbox = document.createElement("div");
+    lightbox.id = "photoLightbox";
+    lightbox.innerHTML = `
+        <button type="button" aria-label="Fermer">&times;</button>
+        <img src="" alt="Photo en grand format">
+    `;
+    document.body.appendChild(lightbox);
+
+    const preview = lightbox.querySelector("img");
+    const closeButton = lightbox.querySelector("button");
+
+    document.querySelectorAll(".memories-section .media-card img").forEach(photo => {
+        photo.addEventListener("click", () => {
+            preview.src = photo.currentSrc || photo.src;
+            preview.alt = photo.alt || "Souvenir";
+            lightbox.classList.add("active");
+            document.body.style.overflow = "hidden";
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove("active");
+        document.body.style.overflow = "";
+        preview.src = "";
+    }
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", event => {
+        if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeLightbox();
+    });
+})();
+
+
+/* ===== NAVIGATION ENTRE LES PHOTOS ===== */
+(() => {
+    const lightbox = document.getElementById("photoLightbox");
+    if (!lightbox) return;
+
+    const preview = lightbox.querySelector("img");
+    const photos = Array.from(
+        document.querySelectorAll(".memories-section .media-card img")
+    );
+
+    if (!preview || photos.length === 0) return;
+
+    let currentIndex = 0;
+
+    const previous = document.createElement("button");
+    previous.type = "button";
+    previous.className = "lightbox-arrow lightbox-prev";
+    previous.innerHTML = "&#10094;";
+    previous.setAttribute("aria-label", "Photo précédente");
+
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "lightbox-arrow lightbox-next";
+    next.innerHTML = "&#10095;";
+    next.setAttribute("aria-label", "Photo suivante");
+
+    lightbox.append(previous, next);
+
+    function showPhoto(index) {
+        currentIndex = (index + photos.length) % photos.length;
+        preview.src = photos[currentIndex].currentSrc || photos[currentIndex].src;
+        preview.alt = photos[currentIndex].alt || "Souvenir";
+    }
+
+    photos.forEach((photo, index) => {
+        photo.addEventListener("click", () => {
+            currentIndex = index;
+        });
+    });
+
+    previous.addEventListener("click", event => {
+        event.stopPropagation();
+        showPhoto(currentIndex - 1);
+    });
+
+    next.addEventListener("click", event => {
+        event.stopPropagation();
+        showPhoto(currentIndex + 1);
+    });
+
+    document.addEventListener("keydown", event => {
+        if (!lightbox.classList.contains("active")) return;
+
+        if (event.key === "ArrowLeft") showPhoto(currentIndex - 1);
+        if (event.key === "ArrowRight") showPhoto(currentIndex + 1);
+    });
+})();
+

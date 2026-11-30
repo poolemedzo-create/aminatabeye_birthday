@@ -769,3 +769,480 @@ label {
         padding: 12px 17px;
     }
 }
+
+/* ===== GALERIE SOUVENIRS ===== */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 45px;
+}
+
+.media-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #f3dfe5;
+    box-shadow: 0 12px 35px rgba(120, 65, 85, .10);
+    aspect-ratio: 4 / 5;
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.media-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 40px rgba(120, 65, 85, .18);
+}
+
+.media-card img,
+.media-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.media-card video {
+    background: #21151b;
+}
+
+.media-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 35px 16px 17px;
+    color: white;
+    font-size: 14px;
+    background: linear-gradient(transparent, rgba(30, 15, 22, .72));
+    pointer-events: none;
+}
+
+.media-card:has(video:fullscreen) .media-caption {
+    display: none;
+}
+
+.photo-large {
+    aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 650px) {
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .media-card {
+        border-radius: 15px;
+        aspect-ratio: 3 / 4;
+    }
+
+    .media-caption {
+        padding: 25px 10px 12px;
+        font-size: 12px;
+    }
+}
+
+/* ===== CORRECTION GALERIE AMINATA ===== */
+
+.memories-section .gallery-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    width: 100%;
+    max-width: 1050px;
+    margin: 45px auto 0;
+}
+
+.memories-section .media-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 380px;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #ead3dc;
+    box-shadow: 0 10px 30px rgba(100, 50, 70, .12);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.memories-section .media-card.photo-large {
+    grid-row: span 1;
+    height: 380px;
+}
+
+.memories-section .media-card img,
+.memories-section .media-card video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+}
+
+.memories-section .media-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 35px rgba(100, 50, 70, .2);
+}
+
+.memories-section .media-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px 16px 16px;
+    color: white;
+    font-size: 14px;
+    background: linear-gradient(transparent, rgba(30, 15, 22, .75));
+    pointer-events: none;
+}
+
+.memories-section .media-card video {
+    background: #21151b;
+}
+
+@media (max-width: 650px) {
+    .memories-section .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .memories-section .media-card,
+    .memories-section .media-card.photo-large {
+        height: 230px;
+        border-radius: 13px;
+    }
+
+    .memories-section .media-caption {
+        font-size: 11px;
+        padding: 25px 9px 10px;
+    }
+}
+
+
+/* ===== GALERIE : MISE EN PAGE FINALE ===== */
+
+.memories-section .gallery-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    width: 100%;
+    max-width: 1100px;
+    margin: 35px auto 0;
+    align-items: stretch;
+}
+
+.memories-section .media-card,
+.memories-section .media-card.photo-large {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto !important;
+    min-width: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 18px;
+    margin: 0;
+    padding: 0;
+    grid-row: auto !important;
+}
+
+.memories-section .media-card img,
+.memories-section .media-card video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.memories-section .media-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 35px 13px 13px;
+    color: white;
+    font-size: 13px;
+    background: linear-gradient(transparent, rgba(25, 12, 20, .75));
+    pointer-events: none;
+}
+
+@media (max-width: 900px) {
+    .memories-section .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 13px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .memories-section .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 9px !important;
+        margin-top: 25px;
+    }
+
+    .memories-section .media-card,
+    .memories-section .media-card.photo-large {
+        aspect-ratio: 3 / 4;
+        border-radius: 12px;
+    }
+
+    .memories-section .media-caption {
+        font-size: 10px;
+        padding: 25px 8px 9px;
+    }
+}
+
+
+/* ===== GALERIE PREMIUM ===== */
+.memories-section .gallery-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    max-width: 1100px;
+    margin: 35px auto 0;
+}
+
+.memories-section .media-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 20px !important;
+    background: #f4e5e9;
+    box-shadow: 0 8px 25px rgba(90, 45, 65, .13);
+    border: 1px solid rgba(210, 170, 185, .35);
+    margin: 0;
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.memories-section .media-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 32px rgba(90, 45, 65, .2);
+}
+
+.memories-section .media-card img,
+.memories-section .media-card video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0 !important;
+}
+
+.memories-section .media-card img {
+    cursor: zoom-in;
+}
+
+.memories-section .media-card video {
+    background: #21151b;
+}
+
+.memories-section .media-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 35px 14px 14px;
+    color: white;
+    font-size: 13px;
+    background: linear-gradient(transparent, rgba(25, 12, 20, .75));
+    pointer-events: none;
+}
+
+/* Visionneuse photo */
+#photoLightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(15, 10, 14, .94);
+    backdrop-filter: blur(8px);
+}
+
+#photoLightbox.active {
+    display: flex;
+}
+
+#photoLightbox img {
+    max-width: 94vw;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 18px;
+    box-shadow: 0 15px 55px rgba(0, 0, 0, .45);
+}
+
+#photoLightbox button {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    color: white;
+    background: rgba(255,255,255,.12);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .memories-section .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 13px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .memories-section .gallery-grid {
+        gap: 10px !important;
+    }
+
+    .memories-section .media-card {
+        border-radius: 14px !important;
+    }
+
+    .memories-section .media-caption {
+        font-size: 11px;
+        padding: 25px 9px 10px;
+    }
+
+    #photoLightbox {
+        padding: 12px;
+    }
+
+    #photoLightbox img {
+        max-width: 96vw;
+        max-height: 85vh;
+    }
+}
+
+
+/* ===== GALERIE HORIZONTALE ===== */
+.memories-section .gallery-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 18px !important;
+    width: 100%;
+    max-width: 1150px;
+    margin: 35px auto 0;
+    padding: 12px 8px 25px;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #d6a6b8 #f8edf1;
+    -webkit-overflow-scrolling: touch;
+}
+
+.memories-section .media-card,
+.memories-section .media-card.photo-large {
+    flex: 0 0 280px !important;
+    width: 280px !important;
+    height: 350px !important;
+    aspect-ratio: auto !important;
+    scroll-snap-align: start;
+    border-radius: 20px !important;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(90, 45, 65, .13);
+}
+
+.memories-section .media-card img,
+.memories-section .media-card video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 0 !important;
+}
+
+.memories-section .media-card video {
+    background: #21151b;
+}
+
+.memories-section .gallery-grid::-webkit-scrollbar {
+    height: 7px;
+}
+
+.memories-section .gallery-grid::-webkit-scrollbar-track {
+    background: #f8edf1;
+    border-radius: 20px;
+}
+
+.memories-section .gallery-grid::-webkit-scrollbar-thumb {
+    background: #d6a6b8;
+    border-radius: 20px;
+}
+
+@media (max-width: 600px) {
+    .memories-section .gallery-grid {
+        gap: 12px !important;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+
+    .memories-section .media-card,
+    .memories-section .media-card.photo-large {
+        flex-basis: 78vw !important;
+        width: 78vw !important;
+        height: 310px !important;
+        border-radius: 16px !important;
+    }
+}
+
+
+/* ===== FLECHES DE LA VISIONNEUSE ===== */
+#photoLightbox .lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+    color: white;
+    background: rgba(255,255,255,.14);
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 10;
+    transition: background .25s, transform .25s;
+}
+
+#photoLightbox .lightbox-arrow:hover {
+    background: rgba(255,255,255,.3);
+    transform: translateY(-50%) scale(1.1);
+}
+
+#photoLightbox .lightbox-prev {
+    left: 25px;
+}
+
+#photoLightbox .lightbox-next {
+    right: 25px;
+}
+
+@media (max-width: 600px) {
+    #photoLightbox .lightbox-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+    }
+
+    #photoLightbox .lightbox-prev {
+        left: 8px;
+    }
+
+    #photoLightbox .lightbox-next {
+        right: 8px;
+    }
+}
+
